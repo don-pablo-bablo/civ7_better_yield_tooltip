@@ -43,7 +43,7 @@ import { bytPanel, bytInfoBadge, bytMessage, bytNum, BYT_PANEL_BUILD }
 
 // Build stamp. Bump it on every edit. Scripts load at game start, so an edit takes effect only
 // after a restart; the stamp in UI.log shows which version is running.
-const BYT_BUILD = "byt-17 29 Nov";
+const BYT_BUILD = "byt-18 29 Nov";
 
 function bytt(line) {
   try { console.error(`[BYT] yield-tooltip: ${line}`); } catch (e) { /* nothing to do */ }
@@ -1439,6 +1439,7 @@ function bytExportFixture(view, loc) {
       name: group.name,
       isPlot: !!group.isPlot,
       icon: group.icon || null,
+      countsAs: group.countsAs || null,
       specialists: group.specialists || null,
       slots: (group.slots || []).map((slot) => ({
         name: slot.name || null, image: slot.image || null, empty: !!slot.empty,
