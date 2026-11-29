@@ -5,7 +5,7 @@
 // guesses.
 //
 // Covers three Great Walls, a civ's unique improvement: one over a Woodcutter and two over a Mine.
-// Also many rural improvements, fishing boats and a harbour.
+// Also many rural improvements, Fishing Boats and a Harbor.
 export const FIXTURES = [
  {
   "label": "Chang'an (19,36)",

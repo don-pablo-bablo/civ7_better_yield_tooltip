@@ -43,7 +43,7 @@ import { bytPanel, bytInfoBadge, bytMessage, bytNum, BYT_PANEL_BUILD }
 
 // Build stamp. Bump it on every edit. Scripts load at game start, so an edit takes effect only
 // after a restart; the stamp in UI.log shows which version is running.
-const BYT_BUILD = "byt-18 29 Nov";
+const BYT_BUILD = "byt-19 29 Nov";
 
 function bytt(line) {
   try { console.error(`[BYT] yield-tooltip: ${line}`); } catch (e) { /* nothing to do */ }
@@ -984,8 +984,8 @@ const BYT_COMPONENT_LABEL = [
 
 // The ordinary improvement a unique one stands in for, such as a Great Wall that counts as a
 // Woodcutter. Warehouse buildings pay it as that improvement. The game's City Details screen finds
-// it the same way (model-city-details.ts). Null for anything else, and where it is the improvement
-// itself.
+// it the same way (model-city-details.ts). Null for anything else, or where the two are the
+// same.
 function bytCountsAs(def, location, city) {
   try {
     if (def.ConstructibleClass !== "IMPROVEMENT") return null;

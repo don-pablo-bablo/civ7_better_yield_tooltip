@@ -33,7 +33,7 @@
 
 // Build stamp. Bump it on every edit. The tooltip logs it at load beside its own, since this module
 // also runs in a browser and logs nothing itself.
-export const BYT_PANEL_BUILD = "panel-15 29 Nov";
+export const BYT_PANEL_BUILD = "panel-16 29 Nov";
 
 // 15 rather than 15.0, but 2.5 kept.
 export function bytNum(v) {
@@ -368,8 +368,8 @@ export function bytGroupRow(group) {
   const nameText = bytDiv("ml-2 flex flex-col flex-auto");
   nameText.style.minWidth = "0";
   nameText.appendChild(bytDiv("font-title text-sm leading-tight break-words", group.name));
-  // A unique improvement names the ordinary improvement of the tile, which warehouse buildings
-  // still pay. Where the line is too long, the icon and name move to a second line together.
+  // Under a unique improvement, the ordinary improvement of its tile. Warehouse buildings still
+  // pay it. Where the line is too long, the icon and name move to a second line together.
   if (group.countsAs && group.countsAs.name) {
     const line = bytDiv("flex flex-wrap items-center text-xs font-body text-accent-3 leading-tight");
     line.style.marginTop = "0.111rem";
