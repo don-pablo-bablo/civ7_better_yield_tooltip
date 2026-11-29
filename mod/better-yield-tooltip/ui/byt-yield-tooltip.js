@@ -43,7 +43,7 @@ import { bytPanel, bytInfoBadge, bytMessage, bytNum, BYT_PANEL_BUILD }
 
 // Build stamp. Bump it on every edit. Scripts load at game start, so an edit takes effect only
 // after a restart; the stamp in UI.log shows which version is running.
-const BYT_BUILD = "byt-16 2 Oct";
+const BYT_BUILD = "byt-19 29 Nov";
 
 function bytt(line) {
   try { console.error(`[BYT] yield-tooltip: ${line}`); } catch (e) { /* nothing to do */ }
@@ -982,6 +982,24 @@ const BYT_COMPONENT_LABEL = [
   ["player", "Player Bonus"],
 ];
 
+// The ordinary improvement a unique one stands in for, such as a Great Wall that counts as a
+// Woodcutter. Warehouse buildings pay it as that improvement. The game's City Details screen finds
+// it the same way (model-city-details.ts). Null for anything else, or where the two are the
+// same.
+function bytCountsAs(def, location, city) {
+  try {
+    if (def.ConstructibleClass !== "IMPROVEMENT") return null;
+    const free = GameInfo.Constructibles.lookup(Districts.getFreeConstructible(location, city.owner));
+    if (!free || free.ConstructibleType === def.ConstructibleType) return null;
+    let icon = null;
+    try { icon = UI.getIconCSS(free.ConstructibleType); } catch (e) { icon = null; }
+    return { name: Locale.compose(free.Name), icon };
+  } catch (e) {
+    bytt(`counts-as read threw: ${e}`);
+    return null;
+  }
+}
+
 // Everything the tooltip needs about the hovered tile: one group per constructible (plus one for
 // the tile itself), each with a line per yield it produces.
 function bytPlotRows(loc) {
@@ -1011,6 +1029,7 @@ function bytPlotRows(loc) {
           let name = null;
           let order = 0;
           let icon = null;
+          let countsAs = null;
           if (entry.isPlot) {
             if (entry.id.id !== plotIndex) continue;
             // The tile's own yields come first, as "Base Tile": the tile before anything was built
@@ -1027,6 +1046,7 @@ function bytPlotRows(loc) {
             order = 10;
             // The same icon the plot tooltip puts beside the building's name.
             try { icon = UI.getIconCSS(def.ConstructibleType, "BUILDING"); } catch (e) { icon = null; }
+            if (!groups.has(key)) countsAs = bytCountsAs(def, inst.location, city);
           }
 
           // Known components summed into their buckets; everything else keeps its own name.
@@ -1077,7 +1097,7 @@ function bytPlotRows(loc) {
 
           let group = groups.get(key);
           if (!group) {
-            group = { name, order, icon, isPlot: entry.isPlot, id: entry.id, yields: [] };
+            group = { name, order, icon, countsAs, isPlot: entry.isPlot, id: entry.id, yields: [] };
             groups.set(key, group);
           }
           let yIcon = null;
@@ -1419,6 +1439,7 @@ function bytExportFixture(view, loc) {
       name: group.name,
       isPlot: !!group.isPlot,
       icon: group.icon || null,
+      countsAs: group.countsAs || null,
       specialists: group.specialists || null,
       slots: (group.slots || []).map((slot) => ({
         name: slot.name || null, image: slot.image || null, empty: !!slot.empty,

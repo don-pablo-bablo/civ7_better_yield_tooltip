@@ -15,7 +15,7 @@ With a controller:
 [*]Press left or right on the d-pad until the breakdown opens.
 [/olist]
 
-A panel opens with the tile's sources, then each building's.
+A panel opens with the tile's sources, then each building's. For a unique improvement such as the Great Wall, the breakdown also names the improvement it was built over. That improvement decides which warehouse buildings add to it.
 
 Some amounts reach the tooltip without a source. The mod names the bonus that matches the amount exactly. If more than one could match, the line is dimmed and lists them all. Amounts with no match are shown as [b]Unattributed[/b].
 

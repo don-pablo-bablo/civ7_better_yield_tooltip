@@ -26,6 +26,10 @@ The breakdown opens beside it: the tile first, then each building on it. Every
 number comes from the game. The mod only works out which source each one
 belongs to.
 
+For a unique improvement such as the Great Wall, the breakdown also names the
+improvement it was built over. That improvement decides which warehouse
+buildings add to it.
+
 When the game gives an amount with no source, the mod matches it against your
 bonuses. If one bonus fits exactly, it is named. If several could fit, the line
 is dimmed and lists them, for example "+2 Science from Literature OR
@@ -35,7 +39,7 @@ Philosopher's Circle". Anything left over is shown as **Unattributed**.
 
 ![Barracks and Blacksmith, with base yield, adjacency and a bonus from Cursus Honorum](screenshots/barracks-blacksmith.jpg)
 
-![A Han Great Wall, a civ's unique improvement, with its own Culture as base yield](screenshots/great-wall.jpg)
+![A Han Great Wall built over a Woodcutter, so it gets the Woodcutter's warehouse bonus](screenshots/great-wall.jpg)
 
 ## Compatibility
 

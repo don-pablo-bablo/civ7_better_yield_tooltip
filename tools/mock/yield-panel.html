@@ -166,6 +166,7 @@ const mockify = (fixture) => ({
   groups: (fixture.groups || []).map((group) => ({
     ...group,
     icon: group.isPlot ? null : (group.icon ? BUILDING : null),
+    countsAs: group.countsAs ? { ...group.countsAs, icon: group.countsAs.icon ? BUILDING : null } : null,
     slots: (group.slots || []).map((slot) => ({ ...slot, image: slot.empty ? null : CODEX })),
     specialists: group.specialists ? {
       ...group.specialists,

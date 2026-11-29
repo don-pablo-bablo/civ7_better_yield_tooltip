@@ -15,7 +15,8 @@
 //                              { label: "God of Wisdom", value: 1, kind: "bonus" } ],
 //                     gap: 0,
 //                     abilities: [ { name: "Dhamma Thambha", amount: 2, icon: "url(...)" } ] } ],
-//         slots: [ { name: "Codex", image: "url(...)" }, { empty: true } ]   // buildings only
+//         slots: [ { name: "Codex", image: "url(...)" }, { empty: true } ],  // buildings only
+//         countsAs: { name: "Woodcutter", icon: "url(...)" }   // unique improvements only
 //       },
 //     ]
 //   }
@@ -32,7 +33,7 @@
 
 // Build stamp. Bump it on every edit. The tooltip logs it at load beside its own, since this module
 // also runs in a browser and logs nothing itself.
-export const BYT_PANEL_BUILD = "panel-12 2 Oct";
+export const BYT_PANEL_BUILD = "panel-16 29 Nov";
 
 // 15 rather than 15.0, but 2.5 kept.
 export function bytNum(v) {
@@ -362,8 +363,30 @@ export function bytGroupRow(group) {
   // panel.
   const nameCell = bytDiv("w-40 shrink-0 flex items-center");
   nameCell.appendChild(icon("size-8 shrink-0", group.icon));
-  const name = bytDiv("font-title text-sm ml-2 leading-tight break-words", group.name);
-  nameCell.appendChild(name);
+  // flex-auto with a zero min-width keeps this column inside the cell, so long text wraps rather
+  // than running into the rule.
+  const nameText = bytDiv("ml-2 flex flex-col flex-auto");
+  nameText.style.minWidth = "0";
+  nameText.appendChild(bytDiv("font-title text-sm leading-tight break-words", group.name));
+  // Under a unique improvement, the ordinary improvement of its tile. Warehouse buildings still
+  // pay it. Where the line is too long, the icon and name move to a second line together.
+  if (group.countsAs && group.countsAs.name) {
+    const line = bytDiv("flex flex-wrap items-center text-xs font-body text-accent-3 leading-tight");
+    line.style.marginTop = "0.111rem";
+    const over = bytDiv("shrink-0", "over");
+    over.style.marginRight = "0.222rem";
+    line.appendChild(over);
+    const what = bytDiv("flex items-center");
+    what.style.minWidth = "0";
+    if (group.countsAs.icon) what.appendChild(icon("size-4 shrink-0", group.countsAs.icon));
+    const whatName = bytDiv("break-words", group.countsAs.name);
+    whatName.style.marginLeft = "0.222rem";
+    whatName.style.minWidth = "0";
+    what.appendChild(whatName);
+    line.appendChild(what);
+    nameText.appendChild(line);
+  }
+  nameCell.appendChild(nameText);
   row.appendChild(nameCell);
 
   row.appendChild(bytDiv("w-px self-stretch bg-accent-2 opacity-30 mx-2"));
